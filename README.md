@@ -28,23 +28,25 @@ Template นี้ใช้ **Clean Architecture** (บางคนเรีย�
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                   Delivery Layer (HTTP)                   │
-│          Gin Handlers, Middleware, Router                 │
-│  รับ Request → แปลงเป็น DTO → เรียก Use Case → Response  │
+│                  Delivery Layer (HTTP)                   │
+│          Gin Handlers · Middleware · Router              │
+│    Parse Request -> Call UseCase -> Write Response       │
 ├──────────────────────────────────────────────────────────┤
-│                   Use Case Layer                          │
-│         Application Business Rules (Logic หลัก)          │
-│  รู้จัก Entity + Repository Interface เท่านั้น           │
+│                    Use Case Layer                        │
+│              Application Business Rules                  │
+│    Knows only Domain interfaces, no DB/Framework         │
 ├──────────────────────────────────────────────────────────┤
-│                   Domain Layer (Core)                     │
-│         Entity + Repository Interfaces                    │
-│  ไม่ import ใคร — ทุก Layer อื่นต้อง import Layer นี้    │
-├──────────────────────────────────────────────────────────┤
-│   Repository Layer          │   Infrastructure Layer      │
-│   (GORM implementations)    │   (DB connection, Config)   │
-│   แปลง Entity ↔ DB Model    │   ไม่มี Business Logic     │
-└──────────────────────────────────────────────────────────┘
+│                   Domain Layer (Core)                    │
+│             Entity + Repository Interfaces               │
+│    No imports — all other layers depend on this          │
+├────────────────────────────┬─────────────────────────────┤
+│      Repository Layer      │    Infrastructure Layer     │
+│   GORM implementations     │   DB connection · Config    │
+│   maps Entity <-> DB Model │   no business logic         │
+└────────────────────────────┴─────────────────────────────┘
 ```
+
+> **อ่านแผนภาพ:** แต่ละกรอบคือ 1 Layer — Delivery (รับ HTTP) → Use Case (Logic หลัก) → Domain (Core ของทุกอย่าง) → Repository/Infrastructure (ติดต่อ DB)
 
 ---
 
